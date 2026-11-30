@@ -25,7 +25,7 @@ def generate(system, user, tries_per_model=3):
     global _last_call, LAST_MODEL
     key = os.getenv("GEMINI_API_KEY")
     if not key:
-        raise SystemExit("GEMINI_API_KEY is missing from your .env file")
+            raise RuntimeError("GEMINI_API_KEY is missing (set it in .env or Streamlit secrets)")
     config = {"temperature": 0.0, "maxOutputTokens": 2000}
     if THINKING:
         config["thinkingConfig"] = {"thinkingLevel": THINKING}

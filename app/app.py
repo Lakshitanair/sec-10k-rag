@@ -92,10 +92,7 @@ if ask and question.strip():
         try:
             result = answer_question(searcher, question.strip())
         except Exception as exc:
-            st.error(
-                "The language model is busy or unavailable right now "
-                f"({type(exc).__name__}). Please try again in a minute."
-            )
+            st.error(f"Could not get an answer ({type(exc).__name__}): {exc}")
             st.stop()
     elapsed = time.time() - started
 
@@ -117,3 +114,5 @@ if ask and question.strip():
         label = f"[{n}] {chunk['header']}" + ("  (cited)" if cited else "")
         with st.expander(label, expanded=cited):
             st.text(chunk["text"])
+elif ask:
+    st.info("Type a question above, or click one of the examples, then press Ask.")
