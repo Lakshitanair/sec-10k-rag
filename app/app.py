@@ -21,6 +21,7 @@ from src import llm  # noqa: E402
 from src.answer import answer_question  # noqa: E402
 from src.search import Searcher  # noqa: E402
 
+APP_VERSION = "debug-1"
 MAX_QUESTIONS_PER_SESSION = 15
 DAILY_LIMIT = 150  # across all visitors, protects the free API quota
 EXAMPLES = [
@@ -33,7 +34,7 @@ EXAMPLES = [
 st.set_page_config(page_title="10-K Q&A", page_icon="📄")
 
 
-@st.cache_resource(show_spinner="Loading the search index...")
+@st.cache_resource(show_spinner=False)
 def get_searcher():
     return Searcher()
 
@@ -49,6 +50,15 @@ def over_daily_limit():
     if u["day"] != today:
         u["day"], u["count"] = today, 0
     return u["count"] >= DAILY_LIMIT
+
+
+def peak_memory_mb():
+    try:
+        import resource  # Linux/macOS only
+
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+    except Exception:
+        return None
 
 
 def use_example(text):
@@ -72,47 +82,62 @@ for i, example in enumerate(EXAMPLES):
 
 question = st.text_input("Your question", key="question")
 ask = st.button("Ask", type="primary")
+
+# Results area sits right under the Ask button so it is visible without scrolling.
+results_area = st.container()
+
+if ask and not question.strip():
+    results_area.info("Type a question above, or click one of the examples, then press Ask.")
+
+if ask and question.strip():
+    with results_area:
+        if st.session_state.count >= MAX_QUESTIONS_PER_SESSION:
+            st.warning("You have reached the question limit for this session.")
+            st.stop()
+        if over_daily_limit():
+            st.warning("This demo has reached its daily question limit. Please come back tomorrow.")
+            st.stop()
+        st.session_state.count += 1
+        usage()["count"] += 1
+
+        started = time.time()
+        status = st.status("Working...", expanded=True)
+        try:
+            status.write("Step 1/3: loading the search index (the first question can take a minute)...")
+            searcher = get_searcher()
+            status.write(f"Step 2/3: index ready ({time.time() - started:.0f}s). Searching the filings...")
+            status.write("Step 3/3: asking the language model for a cited answer...")
+            result = answer_question(searcher, question.strip())
+            status.update(label="Done", state="complete", expanded=False)
+        except (Exception, SystemExit) as exc:
+            status.update(label="Failed", state="error", expanded=True)
+            st.exception(exc)
+            st.stop()
+        elapsed = time.time() - started
+
+        if result["refused"]:
+            st.warning("Not found. The filings in this index do not answer that question.")
+        else:
+            st.markdown(result["answer"])
+        year = result["year_filter"]
+        mem = peak_memory_mb()
+        mem_text = f" | peak memory {mem:.0f} MB" if mem else ""
+        st.caption(
+            f"Filing filter: {'fiscal ' + str(year) if year else 'none'} | "
+            f"model: {llm.LAST_MODEL} | {elapsed:.0f}s{mem_text}"
+        )
+
+        st.subheader("Sources")
+        by_id = {c["id"]: c for c in searcher.chunks}
+        for n, cid in enumerate(result["retrieved"], start=1):
+            chunk = by_id[cid]
+            cited = cid in result["cited"]
+            label = f"[{n}] {chunk['header']}" + ("  (cited)" if cited else "")
+            with st.expander(label, expanded=cited):
+                st.text(chunk["text"])
+
 st.caption(
     "Your question is sent to Google's Gemini API (free tier, which Google may use "
     "to improve its products). Please do not enter personal information."
 )
-
-if ask and question.strip():
-    if st.session_state.count >= MAX_QUESTIONS_PER_SESSION:
-        st.warning("You have reached the question limit for this session.")
-        st.stop()
-    if over_daily_limit():
-        st.warning("This demo has reached its daily question limit. Please come back tomorrow.")
-        st.stop()
-    st.session_state.count += 1
-    usage()["count"] += 1
-    searcher = get_searcher()
-    started = time.time()
-    with st.spinner("Searching the filings and writing an answer..."):
-        try:
-            result = answer_question(searcher, question.strip())
-        except Exception as exc:
-            st.error(f"Could not get an answer ({type(exc).__name__}): {exc}")
-            st.stop()
-    elapsed = time.time() - started
-
-    if result["refused"]:
-        st.warning("Not found. The filings in this index do not answer that question.")
-    else:
-        st.markdown(result["answer"])
-    year = result["year_filter"]
-    st.caption(
-        f"Filing filter: {'fiscal ' + str(year) if year else 'none'} | "
-        f"model: {llm.LAST_MODEL} | {elapsed:.0f}s"
-    )
-
-    st.subheader("Sources")
-    by_id = {c["id"]: c for c in searcher.chunks}
-    for n, cid in enumerate(result["retrieved"], start=1):
-        chunk = by_id[cid]
-        cited = cid in result["cited"]
-        label = f"[{n}] {chunk['header']}" + ("  (cited)" if cited else "")
-        with st.expander(label, expanded=cited):
-            st.text(chunk["text"])
-elif ask:
-    st.info("Type a question above, or click one of the examples, then press Ask.")
+st.caption(f"build {APP_VERSION}")
