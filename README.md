@@ -5,6 +5,8 @@ A retrieval-augmented question answering system over the last three annual repor
 **Live app:** https://sec-10k-rag-aymzs5xxwgmvk83bcekaxu.streamlit.app/
 (free hosting, so the first load after idle time can take a minute)
 
+![Home screen](docs/app-home.jpeg)
+
 | Answer with citations | Refusal when the filings don't say |
 |---|---|
 | ![answer](docs/app-answer.png) | ![not found](docs/app-notfound.png) |
