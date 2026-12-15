@@ -29,7 +29,7 @@ CHECKS = {
 
 # Unanswerable questions already confirmed by hand (Select-String searches
 # for "2026", and reading Items 10 to 13, which point to the proxy statement).
-MANUAL_VERIFIED = {"unans-001", "unans-002", "unans-003", "unans-004", "unans-005", "unans-006", "unans-007", "unans-008", "unans-009"}
+MANUAL_VERIFIED = {"unans-001", "unans-002", "unans-003", "unans-004", "unans-005", "unans-006", "unans-007", "unans-008", "unans-009", "unans-010", "unans-011", "unans-012", "unans-013", "unans-014"}
 
 _cache = {}
 

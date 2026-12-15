@@ -12,27 +12,48 @@ BLOCK_TAGS = ["div", "p", "br", "tr", "li", "table", "h1", "h2", "h3", "h4", "h5
 
 TABLE_OPEN = "[[TABLE]]"
 TABLE_CLOSE = "[[/TABLE]]"
-# A page footer looks like "Apple Inc. | 2025 Form 10-K | 21"
+# Apple's page footer looks like "Apple Inc. | 2025 Form 10-K | 21"
 FOOTER_RE = re.compile(r"^(?P<company>.+?) \| \d{4} Form 10-K \| (?P<page>\d+)$")
+# Microsoft-style page break: a bare page number, then a repeated page header
+PAGE_NUMBER_RE = re.compile(r"^\d{1,3}$")
+PAGE_HEADER_RE = re.compile(r"^(PART [IV]+|Table of Contents)$", re.IGNORECASE)
 
 
 def strip_page_furniture(lines: list[str]) -> tuple[list[str], list[dict]]:
-    """Remove page footers and the company name repeated at the top of the next
-    page. Remember where each page ended, so we can cite page numbers later."""
+    """Remove page footers and repeated page headers. Remember where each page
+    ended, so we can cite page numbers later."""
     kept: list[str] = []
     pages: list[dict] = []
     header_to_skip = None
-    for line in lines:
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+
         footer = FOOTER_RE.match(line)
         if footer:
             pages.append({"page": int(footer.group("page")), "end_line": len(kept)})
             header_to_skip = footer.group("company")
+            i += 1
             continue
+
+        # A bare page number followed by repeated header lines is a page break
+        if PAGE_NUMBER_RE.match(line):
+            j = i + 1
+            while j < len(lines) and PAGE_HEADER_RE.match(lines[j]):
+                j += 1
+            if j > i + 1:
+                pages.append({"page": int(line), "end_line": len(kept)})
+                header_to_skip = None
+                i = j
+                continue
+
         if header_to_skip is not None and line == header_to_skip:
             header_to_skip = None
+            i += 1
             continue
         header_to_skip = None
         kept.append(line)
+        i += 1
     return kept, pages
 
 
@@ -58,7 +79,7 @@ def html_to_text(html: str) -> tuple[str, list[dict]]:
     #    stays on one line. Only table rows start new lines.
     for cell in soup.find_all(["td", "th"]):
         cell.append(" | ")
-        # The HTML knows exactly where every table starts and ends, so we mark it
+    # The HTML knows exactly where every table starts and ends, so we mark it
     # instead of guessing later. Only outermost tables get markers.
     for table in soup.find_all("table"):
         if table.find_parent("table") is None:

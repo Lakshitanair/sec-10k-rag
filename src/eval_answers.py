@@ -9,7 +9,7 @@ from src.llm import generate
 from src.search import Searcher
 from src.verify_eval import CHECKS
 
-OUT = Path("eval/results/answers_v1.json")
+OUT = Path("eval/results/answers_v2.json")
 
 JUDGE_SYSTEM = """You grade answers to questions about 10-K filings.
 You get a question, a reference answer, and a candidate answer.

@@ -1,0 +1,934 @@
+{
+  "num-001": {
+    "answer": "Apple's total net sales in fiscal 2025 were $416,161 million [1][2][3][5].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0223",
+      "AAPL-FY2025-0281",
+      "AAPL-FY2025-0160",
+      "AAPL-FY2025-0154"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0223",
+      "AAPL-FY2025-0281",
+      "AAPL-FY2025-0160",
+      "AAPL-FY2025-0167",
+      "AAPL-FY2025-0154"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "num-002": {
+    "answer": "Apple's net income in fiscal 2025 was $112,010 million [2][5].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0197",
+      "AAPL-FY2025-0195"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0173",
+      "AAPL-FY2025-0197",
+      "AAPL-FY2025-0248",
+      "AAPL-FY2025-0247",
+      "AAPL-FY2025-0195"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "num-003": {
+    "answer": "As of September 27, 2025, Apple's total assets were $359,241 million [4].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0199"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0242",
+      "AAPL-FY2025-0249",
+      "AAPL-FY2025-0280",
+      "AAPL-FY2025-0199",
+      "AAPL-FY2025-0193"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "num-004": {
+    "answer": "In fiscal 2025, Apple's diluted earnings per share was $7.46 [1][2].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0225",
+      "AAPL-FY2025-0195"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0225",
+      "AAPL-FY2025-0195",
+      "AAPL-FY2025-0201",
+      "AAPL-FY2025-0247",
+      "AAPL-FY2025-0248"
+    ],
+    "model": "gemini-3.8-flash",
+    "correct": true
+  },
+  "num-005": {
+    "answer": "Apple's cost of sales for Services in fiscal 2025 was $26,844 million [4].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0195"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0224",
+      "AAPL-FY2025-0160",
+      "AAPL-FY2025-0223",
+      "AAPL-FY2025-0195",
+      "AAPL-FY2025-0167"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "num-006": {
+    "answer": "Apple used 15,004,697 thousand shares to compute diluted earnings per share in fiscal 2025 [1][2].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0225",
+      "AAPL-FY2025-0195"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0225",
+      "AAPL-FY2025-0195",
+      "AAPL-FY2025-0141",
+      "AAPL-FY2025-0201",
+      "AAPL-FY2025-0264"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "num-007": {
+    "answer": "Apple's net sales in Greater China for fiscal 2025 were $64,377 million [2][3][4].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0281",
+      "AAPL-FY2025-0154",
+      "AAPL-FY2025-0279"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0157",
+      "AAPL-FY2025-0281",
+      "AAPL-FY2025-0154",
+      "AAPL-FY2025-0279",
+      "AAPL-FY2025-0224"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "yoy-001": {
+    "answer": "Apple's research and development expense increased from $31,370 million in fiscal 2024 to $34,550 million in fiscal 2025, representing a 10% increase [2]. This growth was primarily driven by increases in infrastructure-related costs and headcount-related expenses [1].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0171",
+      "AAPL-FY2025-0170"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0171",
+      "AAPL-FY2025-0170",
+      "AAPL-FY2025-0248",
+      "AAPL-FY2025-0241",
+      "AAPL-FY2025-0279"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "yoy-002": {
+    "answer": "Greater China was the only reportable segment to experience lower net sales in fiscal 2025 compared to fiscal 2024, with sales decreasing from $66,952 million to $64,377 million [1].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0154"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0154",
+      "AAPL-FY2025-0224",
+      "AAPL-FY2025-0157",
+      "AAPL-FY2025-0155",
+      "AAPL-FY2025-0165"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "lookup-001": {
+    "answer": "Apple's fiscal year ends on the last Saturday of September [1][2][4].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0021",
+      "AAPL-FY2025-0150",
+      "AAPL-FY2025-0206"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0021",
+      "AAPL-FY2025-0150",
+      "AAPL-FY2025-0002",
+      "AAPL-FY2025-0206",
+      "AAPL-FY2025-0145"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "unans-001": {
+    "answer": "NOT_FOUND",
+    "refused": true,
+    "cited": [],
+    "retrieved": [
+      "AAPL-FY2023-0146",
+      "AAPL-FY2023-0215",
+      "AAPL-FY2025-0223",
+      "AAPL-FY2023-0279",
+      "AAPL-FY2024-0224"
+    ],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "unans-002": {
+    "answer": "NOT_FOUND",
+    "refused": true,
+    "cited": [],
+    "retrieved": [
+      "AAPL-FY2023-0146",
+      "AAPL-FY2023-0215",
+      "AAPL-FY2024-0224",
+      "AAPL-FY2025-0223",
+      "AAPL-FY2023-0157"
+    ],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "text-001": {
+    "answer": "Ben Borders, the Company’s Director of Technical Accounting, will become the Senior Director of Corporate Accounting and assume the role of Principal Accounting Officer after Chris Kondo transitions from the position [1].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0304"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0304",
+      "AAPL-FY2025-0316",
+      "AAPL-FY2025-0182",
+      "AAPL-FY2025-0299",
+      "AAPL-FY2025-0262"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "text-002": {
+    "answer": "Apple's new Principal Accounting Officer, Ben Borders, will report to Kevan Parekh, the Company’s Chief Financial Officer [1].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0304"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0304",
+      "AAPL-FY2025-0316",
+      "AAPL-FY2025-0291",
+      "AAPL-FY2025-0283",
+      "AAPL-FY2025-0299"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "text-003": {
+    "answer": "Apple plans to adopt ASU 2023-09 in its fourth quarter of 2026 using a prospective transition method [1].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0184"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0184",
+      "AAPL-FY2025-0207",
+      "AAPL-FY2025-0183",
+      "AAPL-FY2025-0182",
+      "AAPL-FY2025-0247"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "text-004": {
+    "answer": "As of September 27, 2025, Apple had $523 million of fixed payment obligations under leases that had not yet commenced [2].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0257"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0177",
+      "AAPL-FY2025-0257",
+      "AAPL-FY2025-0176",
+      "AAPL-FY2025-0260",
+      "AAPL-FY2025-0254"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "lookup-002": {
+    "answer": "In Apple's fiscal 2024 Form 10-K, the five-year cumulative total shareholder return comparison assumes an initial investment as of the market close on September 27, 2019 [2].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2024-0148"
+    ],
+    "retrieved": [
+      "AAPL-FY2024-0019",
+      "AAPL-FY2024-0148",
+      "AAPL-FY2024-0150",
+      "AAPL-FY2024-0209",
+      "AAPL-FY2024-0155"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "unans-003": {
+    "answer": "Which company do you mean? I have the 10-K filings of Apple, Microsoft and Alphabet. Please name the company in your question.",
+    "refused": true,
+    "cited": [],
+    "retrieved": [],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "held-001": {
+    "answer": "In fiscal 2024, Apple recorded a one-time income tax charge of $10.2 billion, net, related to the State Aid Decision [1][2].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2024-0177",
+      "AAPL-FY2024-0246"
+    ],
+    "retrieved": [
+      "AAPL-FY2024-0177",
+      "AAPL-FY2024-0246",
+      "AAPL-FY2024-0249",
+      "AAPL-FY2024-0184",
+      "AAPL-FY2024-0244"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "held-002": {
+    "answer": "As of September 28, 2024, Apple held $140.8 billion in unrestricted cash, cash equivalents, and marketable securities [2].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2024-0178"
+    ],
+    "retrieved": [
+      "AAPL-FY2024-0228",
+      "AAPL-FY2024-0178",
+      "AAPL-FY2024-0229",
+      "AAPL-FY2024-0230",
+      "AAPL-FY2024-0207"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "held-003": {
+    "answer": "As of September 30, 2023, third-party cellular network carriers accounted for 41% of Apple's total trade receivables [1].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2023-0233"
+    ],
+    "retrieved": [
+      "AAPL-FY2023-0233",
+      "AAPL-FY2023-0122",
+      "AAPL-FY2023-0234",
+      "AAPL-FY2023-0139",
+      "AAPL-FY2023-0189"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "held-004": {
+    "answer": "In fiscal 2024, other corporate expenses, net, reduced Apple's operating income by $7,458 million [1].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2024-0281"
+    ],
+    "retrieved": [
+      "AAPL-FY2024-0281",
+      "AAPL-FY2024-0280",
+      "AAPL-FY2024-0173",
+      "AAPL-FY2024-0198",
+      "AAPL-FY2024-0248"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "held-005": {
+    "answer": "Apple faces the risk that it may be unable to obtain or create digital content that appeals to customers, or that it may fail to make such content available on commercially reasonable terms [1]. Licensing arrangements for this content are often for short periods and do not guarantee renewal, and third-party providers may increase costs, limit access, or offer competing products that make it difficult for Apple to distribute their content [1].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2023-0083"
+    ],
+    "retrieved": [
+      "AAPL-FY2023-0083",
+      "AAPL-FY2023-0084",
+      "AAPL-FY2023-0077",
+      "AAPL-FY2023-0080",
+      "AAPL-FY2023-0078"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "held-006": {
+    "answer": "Apple's fiscal 2023 Form 10-K states that the company is required to comply with the European Union (“EU”) Digital Markets Act by March 2024 [1][2].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2023-0081",
+      "AAPL-FY2023-0108"
+    ],
+    "retrieved": [
+      "AAPL-FY2023-0081",
+      "AAPL-FY2023-0108",
+      "AAPL-FY2023-0109",
+      "AAPL-FY2023-0310",
+      "AAPL-FY2023-0019"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "held-007": {
+    "answer": "In fiscal 2025, Apple's selling, general and administrative expense grew by 6% [2]. The dollar amount was $27,601 million in 2025, compared to $26,097 million in 2024 [2][5].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0170",
+      "AAPL-FY2025-0195"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0173",
+      "AAPL-FY2025-0170",
+      "AAPL-FY2025-0279",
+      "AAPL-FY2025-0172",
+      "AAPL-FY2025-0195"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "held-008": {
+    "answer": "Yes, Apple settled certain legal matters during the fourth quarter of 2023, but these settlements did not have a material impact on the company's financial condition or operating results, either individually or in the aggregate [1].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2023-0134"
+    ],
+    "retrieved": [
+      "AAPL-FY2023-0134",
+      "AAPL-FY2023-0282",
+      "AAPL-FY2023-0200",
+      "AAPL-FY2023-0270",
+      "AAPL-FY2023-0181"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "held-009": {
+    "answer": "The European Commission announced its State Aid Decision on August 30, 2016 [1]. The decision ordered Ireland to calculate and recover additional taxes from Apple for the period of June 2003 through December 2014 [1].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0244"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0244",
+      "AAPL-FY2025-0245",
+      "AAPL-FY2025-0248",
+      "AAPL-FY2025-0174",
+      "AAPL-FY2025-0184"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "held-010": {
+    "answer": "In fiscal 2024, Apple recorded a one-time net income tax charge of $10.2 billion related to the State Aid Decision, which consisted of a $15.8 billion payment obligation to Ireland, partially offset by a $4.8 billion U.S. foreign tax credit and a $823 million decrease in unrecognized tax benefits [4].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2024-0246"
+    ],
+    "retrieved": [
+      "AAPL-FY2024-0177",
+      "AAPL-FY2024-0184",
+      "AAPL-FY2024-0244",
+      "AAPL-FY2024-0246",
+      "AAPL-FY2024-0249"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "held-011": {
+    "answer": "As of September 27, 2025, Apple's vendor non-trade receivables were concentrated among a few individual vendors located primarily in Asia [2].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0120"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0239",
+      "AAPL-FY2025-0120",
+      "AAPL-FY2025-0238",
+      "AAPL-FY2025-0119",
+      "AAPL-FY2025-0199"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "held-012": {
+    "answer": "To help protect customers and the company, Apple deploys technologies such as multifactor authentication, monitors its systems and services for unusual activity, and may freeze accounts under suspicious circumstances [5].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2023-0093"
+    ],
+    "retrieved": [
+      "AAPL-FY2023-0233",
+      "AAPL-FY2023-0113",
+      "AAPL-FY2023-0310",
+      "AAPL-FY2023-0017",
+      "AAPL-FY2023-0093"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "held-013": {
+    "answer": "According to Apple's fiscal 2024 10-K, competition has been particularly intense as competitors have aggressively cut prices, which has resulted in downward pressure on gross margins [1][2][3][5]. Some competitors utilize low-cost structures to provide products at little or no profit, or even at a loss [1][3].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2024-0035",
+      "AAPL-FY2024-0033",
+      "AAPL-FY2024-0063",
+      "AAPL-FY2024-0060"
+    ],
+    "retrieved": [
+      "AAPL-FY2024-0035",
+      "AAPL-FY2024-0033",
+      "AAPL-FY2024-0063",
+      "AAPL-FY2024-0064",
+      "AAPL-FY2024-0060"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "unans-004": {
+    "answer": "NOT_FOUND",
+    "refused": true,
+    "cited": [],
+    "retrieved": [
+      "AAPL-FY2025-0043",
+      "AAPL-FY2025-0276",
+      "AAPL-FY2025-0040",
+      "AAPL-FY2025-0066",
+      "AAPL-FY2025-0044"
+    ],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "unans-005": {
+    "answer": "NOT_FOUND",
+    "refused": true,
+    "cited": [],
+    "retrieved": [
+      "AAPL-FY2025-0063",
+      "AAPL-FY2025-0167",
+      "AAPL-FY2025-0036",
+      "AAPL-FY2025-0170",
+      "AAPL-FY2025-0141"
+    ],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "unans-006": {
+    "answer": "Which company do you mean? I have the 10-K filings of Apple, Microsoft and Alphabet. Please name the company in your question.",
+    "refused": true,
+    "cited": [],
+    "retrieved": [],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "stress-001": {
+    "answer": "Apple's total net sales grew from $383,285 million in fiscal 2023 to $416,161 million in fiscal 2025, an increase of $32,876 million [1]. This represents a growth of approximately 8.6% over the two-year period.",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0160"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0160",
+      "AAPL-FY2025-0167",
+      "AAPL-FY2025-0154",
+      "AAPL-FY2025-0224",
+      "AAPL-FY2025-0170"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "stress-002": {
+    "answer": "In fiscal 2025, Apple's Services net sales were $109,158 million out of a total net sales of $416,161 million, representing approximately 26.2% of total net sales [1].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0195"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0195",
+      "AAPL-FY2025-0167",
+      "AAPL-FY2025-0224",
+      "AAPL-FY2025-0223",
+      "AAPL-FY2025-0160"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "stress-003": {
+    "answer": "Apple's total net sales in fiscal 2022 were $394,328 million [1][2].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2023-0215",
+      "AAPL-FY2024-0224"
+    ],
+    "retrieved": [
+      "AAPL-FY2023-0215",
+      "AAPL-FY2024-0224",
+      "AAPL-FY2023-0146",
+      "AAPL-FY2023-0279",
+      "AAPL-FY2024-0283"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "stress-004": {
+    "answer": "Apple's diluted earnings per share rose from $6.13 in fiscal 2023 to $7.46 in fiscal 2025, an increase of $1.33 [1][2].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0225",
+      "AAPL-FY2025-0195"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0225",
+      "AAPL-FY2025-0195",
+      "AAPL-FY2025-0247",
+      "AAPL-FY2025-0201",
+      "AAPL-FY2025-0174"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "unans-007": {
+    "answer": "NOT_FOUND",
+    "refused": true,
+    "cited": [],
+    "retrieved": [
+      "AAPL-FY2025-0162",
+      "AAPL-FY2025-0160",
+      "AAPL-FY2025-0155",
+      "AAPL-FY2025-0150",
+      "AAPL-FY2025-0156"
+    ],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "unans-008": {
+    "answer": "NOT_FOUND",
+    "refused": true,
+    "cited": [],
+    "retrieved": [
+      "AAPL-FY2023-0146",
+      "AAPL-FY2024-0280",
+      "AAPL-FY2023-0276",
+      "AAPL-FY2023-0240",
+      "AAPL-FY2024-0281"
+    ],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "unans-009": {
+    "answer": "NOT_FOUND",
+    "refused": true,
+    "cited": [],
+    "retrieved": [
+      "AAPL-FY2025-0155",
+      "AAPL-FY2025-0160",
+      "AAPL-FY2025-0162",
+      "AAPL-FY2025-0223",
+      "AAPL-FY2025-0224"
+    ],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "overview-001": {
+    "answer": "Apple designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories, while also selling a variety of related services [5]. Its main products include the iPhone line of smartphones [1] and the Mac line of personal computers [3].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0022",
+      "AAPL-FY2025-0023",
+      "AAPL-FY2025-0021"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0022",
+      "AAPL-FY2025-0028",
+      "AAPL-FY2025-0023",
+      "AAPL-FY2025-0026",
+      "AAPL-FY2025-0021"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "overview-002": {
+    "answer": "According to Apple's fiscal 2025 Form 10-K, the iPhone is the company's line of smartphones based on its iOS operating system [1]. The line includes the iPhone 17 Pro, iPhone Air™, iPhone 17, iPhone 16, and iPhone 16e [1].",
+    "refused": false,
+    "cited": [
+      "AAPL-FY2025-0022"
+    ],
+    "retrieved": [
+      "AAPL-FY2025-0022",
+      "AAPL-FY2025-0162",
+      "AAPL-FY2025-0148",
+      "AAPL-FY2025-0045",
+      "AAPL-FY2025-0021"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "msft-001": {
+    "answer": "Microsoft's total net recognized gains on debt investments in fiscal 2026 were $21 million [1].",
+    "refused": false,
+    "cited": [
+      "MSFT-FY2026-0402"
+    ],
+    "retrieved": [
+      "MSFT-FY2026-0402",
+      "MSFT-FY2026-0403",
+      "MSFT-FY2026-0301",
+      "MSFT-FY2026-0401",
+      "MSFT-FY2026-0299"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "msft-002": {
+    "answer": "Certain derivative counterparty agreements require Microsoft to maintain minimum liquidity of $1.0 billion [1]. As of June 30, 2025, Microsoft's long-term unsecured debt rating was AAA [1].",
+    "refused": false,
+    "cited": [
+      "MSFT-FY2025-0405"
+    ],
+    "retrieved": [
+      "MSFT-FY2025-0405",
+      "MSFT-FY2025-0430",
+      "MSFT-FY2025-0429",
+      "MSFT-FY2025-0407",
+      "MSFT-FY2025-0306"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "msft-003": {
+    "answer": "Fluctuations in the U.S. dollar relative to certain foreign currencies did not have a material impact on Microsoft's reported revenue and expenses from its international operations in fiscal year 2024 [1].",
+    "refused": false,
+    "cited": [
+      "MSFT-FY2024-0284"
+    ],
+    "retrieved": [
+      "MSFT-FY2024-0284",
+      "MSFT-FY2024-0483",
+      "MSFT-FY2024-0330",
+      "MSFT-FY2024-0484",
+      "MSFT-FY2024-0390"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "msft-004": {
+    "answer": "Microsoft Defender for Endpoint is the product that competes with endpoint security solution providers [1].",
+    "refused": false,
+    "cited": [
+      "MSFT-FY2025-0043"
+    ],
+    "retrieved": [
+      "MSFT-FY2025-0043",
+      "MSFT-FY2025-0030",
+      "MSFT-FY2025-0055",
+      "MSFT-FY2025-0053",
+      "MSFT-FY2025-0023"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "msft-005": {
+    "answer": "Based on the provided passages, Microsoft invests in \"compute capacity\" [1] and \"additions to property and equipment\" [4]. Additionally, the company designs and sells \"devices\" [5].",
+    "refused": false,
+    "cited": [
+      "MSFT-FY2026-0293",
+      "MSFT-FY2026-0310",
+      "MSFT-FY2026-0238"
+    ],
+    "retrieved": [
+      "MSFT-FY2026-0293",
+      "MSFT-FY2026-0023",
+      "MSFT-FY2026-0263",
+      "MSFT-FY2026-0310",
+      "MSFT-FY2026-0238"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": false
+  },
+  "goog-001": {
+    "answer": "As of December 31, 2024, Alphabet's net accumulated gain on its foreign currency cash flow hedges before tax effect was $731 million [5].",
+    "refused": false,
+    "cited": [
+      "GOOGL-FY2024-0455"
+    ],
+    "retrieved": [
+      "GOOGL-FY2024-0323",
+      "GOOGL-FY2024-0359",
+      "GOOGL-FY2024-0464",
+      "GOOGL-FY2024-0490",
+      "GOOGL-FY2024-0455"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "goog-002": {
+    "answer": "As of December 31, 2025, Alphabet's total long-term debt was $46,547 million [1][5].",
+    "refused": false,
+    "cited": [
+      "GOOGL-FY2025-0459",
+      "GOOGL-FY2025-0329"
+    ],
+    "retrieved": [
+      "GOOGL-FY2025-0459",
+      "GOOGL-FY2025-0463",
+      "GOOGL-FY2025-0416",
+      "GOOGL-FY2025-0457",
+      "GOOGL-FY2025-0329"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "goog-003": {
+    "answer": "As of December 31, 2025, Alphabet had $22,500 million in \"2025 US dollar notes\" outstanding [1].",
+    "refused": false,
+    "cited": [
+      "GOOGL-FY2025-0459"
+    ],
+    "retrieved": [
+      "GOOGL-FY2025-0459",
+      "GOOGL-FY2025-0275",
+      "GOOGL-FY2025-0458",
+      "GOOGL-FY2025-0313",
+      "GOOGL-FY2025-0276"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": false
+  },
+  "goog-004": {
+    "answer": "In Alphabet's fiscal 2023 10-K, performance fees are recorded within the \"Other Income (Expense), Net\" table [2].",
+    "refused": false,
+    "cited": [
+      "GOOGL-FY2023-0269"
+    ],
+    "retrieved": [
+      "GOOGL-FY2023-0569",
+      "GOOGL-FY2023-0269",
+      "GOOGL-FY2023-0498",
+      "GOOGL-FY2023-0235",
+      "GOOGL-FY2023-0018"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "goog-005": {
+    "answer": "In Alphabet's fiscal 2024 10-K, the Income Taxes section states that significant judgment is required in evaluating the company's uncertain tax positions and determining its provision for income taxes [3][4].",
+    "refused": false,
+    "cited": [
+      "GOOGL-FY2024-0314",
+      "GOOGL-FY2024-0545"
+    ],
+    "retrieved": [
+      "GOOGL-FY2024-0280",
+      "GOOGL-FY2024-0535",
+      "GOOGL-FY2024-0314",
+      "GOOGL-FY2024-0545",
+      "GOOGL-FY2024-0003"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "goog-006": {
+    "answer": "Alphabet requires its suppliers and business partners to comply with the Google Supplier Code of Conduct [1][4].",
+    "refused": false,
+    "cited": [
+      "GOOGL-FY2023-0071",
+      "GOOGL-FY2023-0104"
+    ],
+    "retrieved": [
+      "GOOGL-FY2023-0071",
+      "GOOGL-FY2023-0025",
+      "GOOGL-FY2023-0018",
+      "GOOGL-FY2023-0104",
+      "GOOGL-FY2023-0077"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "goog-007": {
+    "answer": "Alphabet shares Google news and product updates on Google's Keyword blog at https://www.blog.google/ [2].",
+    "refused": false,
+    "cited": [
+      "GOOGL-FY2023-0076"
+    ],
+    "retrieved": [
+      "GOOGL-FY2023-0214",
+      "GOOGL-FY2023-0076",
+      "GOOGL-FY2023-0200",
+      "GOOGL-FY2023-0239",
+      "GOOGL-FY2023-0291"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "correct": true
+  },
+  "unans-010": {
+    "answer": "NOT_FOUND",
+    "refused": true,
+    "cited": [],
+    "retrieved": [
+      "MSFT-FY2026-0456",
+      "MSFT-FY2024-0495",
+      "MSFT-FY2025-0444",
+      "MSFT-FY2025-0446",
+      "MSFT-FY2024-0493"
+    ],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "unans-011": {
+    "answer": "NOT_FOUND",
+    "refused": true,
+    "cited": [],
+    "retrieved": [
+      "GOOGL-FY2024-0247",
+      "GOOGL-FY2023-0239",
+      "GOOGL-FY2023-0421",
+      "GOOGL-FY2025-0229",
+      "GOOGL-FY2024-0430"
+    ],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "unans-012": {
+    "answer": "NOT_FOUND",
+    "refused": true,
+    "cited": [],
+    "retrieved": [
+      "GOOGL-FY2024-0248",
+      "GOOGL-FY2024-0247",
+      "GOOGL-FY2024-0430",
+      "GOOGL-FY2024-0209",
+      "GOOGL-FY2024-0254"
+    ],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "unans-013": {
+    "answer": "NOT_FOUND",
+    "refused": true,
+    "cited": [],
+    "retrieved": [
+      "MSFT-FY2025-0029",
+      "MSFT-FY2025-0225",
+      "MSFT-FY2025-0032",
+      "MSFT-FY2025-0075",
+      "MSFT-FY2025-0246"
+    ],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "unans-014": {
+    "answer": "NOT_FOUND",
+    "refused": true,
+    "cited": [],
+    "retrieved": [
+      "MSFT-FY2025-0444",
+      "MSFT-FY2025-0487",
+      "MSFT-FY2025-0446",
+      "MSFT-FY2025-0257",
+      "MSFT-FY2025-0285"
+    ],
+    "model": "gemini-3.1-flash-lite"
+  }
+}

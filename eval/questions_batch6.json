@@ -1,0 +1,285 @@
+[
+  {
+    "id": "msft-001",
+    "type": "number",
+    "set": "heldout",
+    "verified": true,
+    "question": "What were Microsoft's total net recognized gains (losses) on debt investments in fiscal 2026?",
+    "answer": "A net gain of $21 million (realized gains $103 million, realized losses $56 million, impairments and allowance for credit losses of $26 million)",
+    "answerable": true,
+    "sources": [
+      {
+        "ticker": "MSFT",
+        "fiscal_year": 2026,
+        "item": "8"
+      }
+    ],
+    "check": [
+      "Realized gains from sales of available-for-sale securities",
+      "103"
+    ]
+  },
+  {
+    "id": "msft-002",
+    "type": "text",
+    "set": "heldout",
+    "verified": true,
+    "question": "In Microsoft's fiscal 2025 10-K, what minimum liquidity do certain derivative counterparty agreements require, and what was its long-term unsecured debt rating as of June 30, 2025?",
+    "answer": "Minimum liquidity of $1.0 billion; the debt rating was AAA",
+    "answerable": true,
+    "sources": [
+      {
+        "ticker": "MSFT",
+        "fiscal_year": 2025,
+        "item": "8"
+      }
+    ],
+    "check": [
+      "minimum liquidity of $1.0 billion",
+      "AAA"
+    ]
+  },
+  {
+    "id": "msft-003",
+    "type": "text",
+    "set": "heldout",
+    "verified": true,
+    "question": "How did foreign exchange rate fluctuations affect Microsoft's reported revenue and expenses from international operations in fiscal year 2024?",
+    "answer": "They did not have a material impact on reported revenue and expenses from international operations in fiscal year 2024",
+    "answerable": true,
+    "sources": [
+      {
+        "ticker": "MSFT",
+        "fiscal_year": 2024,
+        "item": "7"
+      }
+    ],
+    "check": [
+      "did not have a material impact on reported revenue and expenses from our international operations in fiscal year 2024"
+    ]
+  },
+  {
+    "id": "msft-004",
+    "type": "text",
+    "set": "heldout",
+    "verified": true,
+    "question": "In Microsoft's fiscal 2025 10-K, which Microsoft product is said to compete with endpoint security solution providers?",
+    "answer": "Microsoft Defender for Endpoint",
+    "answerable": true,
+    "sources": [
+      {
+        "ticker": "MSFT",
+        "fiscal_year": 2025,
+        "item": "1"
+      }
+    ],
+    "check": [
+      "Microsoft Defender for Endpoint competes with endpoint security solution providers"
+    ]
+  },
+  {
+    "id": "msft-005",
+    "type": "text",
+    "set": "heldout",
+    "verified": true,
+    "question": "In Microsoft's fiscal 2026 10-K, what kinds of hardware does Microsoft say it invests in developing and acquiring?",
+    "answer": "Hardware for productivity, communication, and entertainment, including PCs, tablets, and gaming devices",
+    "answerable": true,
+    "sources": [
+      {
+        "ticker": "MSFT",
+        "fiscal_year": 2026,
+        "item": "1A"
+      }
+    ],
+    "check": [
+      "PCs, tablets, and gaming devices"
+    ]
+  },
+  {
+    "id": "goog-001",
+    "type": "number",
+    "set": "heldout",
+    "verified": true,
+    "question": "What was Alphabet's net accumulated gain on its foreign currency cash flow hedges before tax effect as of December 31, 2024?",
+    "answer": "$731 million",
+    "answerable": true,
+    "sources": [
+      {
+        "ticker": "GOOGL",
+        "fiscal_year": 2024,
+        "item": "8"
+      }
+    ],
+    "check": [
+      "net accumulated gain on our foreign currency cash flow hedges before tax effect was $731 million"
+    ]
+  },
+  {
+    "id": "goog-002",
+    "type": "number",
+    "set": "heldout",
+    "verified": true,
+    "question": "What was Alphabet's total long-term debt as of December 31, 2025?",
+    "answer": "$46,547 million",
+    "answerable": true,
+    "sources": [
+      {
+        "ticker": "GOOGL",
+        "fiscal_year": 2025,
+        "item": "8"
+      }
+    ],
+    "check": [
+      "Total long-term debt",
+      "46,547"
+    ]
+  },
+  {
+    "id": "goog-003",
+    "type": "number",
+    "set": "heldout",
+    "verified": true,
+    "question": "How much 2025 US dollar notes did Alphabet have outstanding as of December 31, 2025?",
+    "answer": "$22,500 million (maturing 2028 to 2075)",
+    "answerable": true,
+    "sources": [
+      {
+        "ticker": "GOOGL",
+        "fiscal_year": 2025,
+        "item": "8"
+      }
+    ],
+    "check": [
+      "2025 US dollar notes",
+      "22,500"
+    ]
+  },
+  {
+    "id": "goog-004",
+    "type": "text",
+    "set": "heldout",
+    "verified": true,
+    "question": "In Alphabet's fiscal 2023 10-K, where are performance fees recorded?",
+    "answer": "As a component of OI&E (other income and expense, net)",
+    "answerable": true,
+    "sources": [
+      {
+        "ticker": "GOOGL",
+        "fiscal_year": 2023,
+        "item": "8"
+      }
+    ],
+    "check": [
+      "Performance fees are recorded as a component of OI&E"
+    ]
+  },
+  {
+    "id": "goog-005",
+    "type": "text",
+    "set": "heldout",
+    "verified": true,
+    "question": "In Alphabet's fiscal 2024 10-K, what does the Income Taxes section say requires significant judgment?",
+    "answer": "Evaluating uncertain tax positions and determining the provision for income taxes",
+    "answerable": true,
+    "sources": [
+      {
+        "ticker": "GOOGL",
+        "fiscal_year": 2024,
+        "item": "7"
+      }
+    ],
+    "check": [
+      "Significant judgment is required in evaluating our uncertain tax positions and determining our provision for income taxes"
+    ]
+  },
+  {
+    "id": "goog-006",
+    "type": "text",
+    "set": "heldout",
+    "verified": true,
+    "question": "In Alphabet's fiscal 2023 10-K, which code of conduct does Alphabet require its suppliers and business partners to comply with?",
+    "answer": "The Google Supplier Code of Conduct",
+    "answerable": true,
+    "sources": [
+      {
+        "ticker": "GOOGL",
+        "fiscal_year": 2023,
+        "item": "1A"
+      }
+    ],
+    "check": [
+      "Google Supplier Code of Conduct"
+    ]
+  },
+  {
+    "id": "goog-007",
+    "type": "text",
+    "set": "heldout",
+    "verified": true,
+    "question": "In Alphabet's fiscal 2023 10-K, on which blog does Alphabet say it shares Google news and product updates?",
+    "answer": "Google's Keyword blog (blog.google)",
+    "answerable": true,
+    "sources": [
+      {
+        "ticker": "GOOGL",
+        "fiscal_year": 2023,
+        "item": "1"
+      }
+    ],
+    "check": [
+      "Keyword blog",
+      "https://www.blog.google/"
+    ]
+  },
+  {
+    "id": "unans-010",
+    "type": "unanswerable",
+    "set": "heldout",
+    "verified": true,
+    "question": "What was Microsoft's total revenue in fiscal 2019?",
+    "answer": "NOT_FOUND",
+    "answerable": false,
+    "sources": []
+  },
+  {
+    "id": "unans-011",
+    "type": "unanswerable",
+    "set": "heldout",
+    "verified": true,
+    "question": "What were Alphabet's total revenues in 2019?",
+    "answer": "NOT_FOUND",
+    "answerable": false,
+    "sources": []
+  },
+  {
+    "id": "unans-012",
+    "type": "unanswerable",
+    "set": "heldout",
+    "verified": true,
+    "question": "How many Google Search queries per day did Alphabet report in 2024?",
+    "answer": "NOT_FOUND",
+    "answerable": false,
+    "sources": []
+  },
+  {
+    "id": "unans-013",
+    "type": "unanswerable",
+    "set": "heldout",
+    "verified": true,
+    "question": "How many monthly active users did Microsoft Teams have in fiscal 2025?",
+    "answer": "NOT_FOUND",
+    "answerable": false,
+    "sources": []
+  },
+  {
+    "id": "unans-014",
+    "type": "unanswerable",
+    "set": "heldout",
+    "verified": true,
+    "question": "What was Microsoft's revenue in India in fiscal 2025?",
+    "answer": "NOT_FOUND",
+    "answerable": false,
+    "sources": []
+  }
+]

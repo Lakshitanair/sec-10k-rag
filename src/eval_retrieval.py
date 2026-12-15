@@ -31,16 +31,25 @@ def main():
     questions = [q for q in load_questions()
                  if q["answerable"] and (q.get("check") or q["id"] in CHECKS)]
 
-    def with_year(fn):
-        return lambda q, k: fn(q, k, year=searcher.detect_year(q))
+    def with_filter(fn):
+        """Company + year filter, exactly as the real system detects them.
+        A question that names no single company gets no results (the app
+        would ask which company is meant), so it counts as a miss."""
+        def run(q, k):
+            tickers = searcher.detect_companies(q)
+            if len(tickers) != 1:
+                return []
+            t = tickers[0]
+            return fn(q, k, year=searcher.detect_year(q, t), ticker=t)
+        return run
 
     methods = {
         "dense": searcher.dense,
         "keyword": searcher.keyword,
         "hybrid": searcher.hybrid,
-        "dense+yr": with_year(searcher.dense),
-        "hybrid+yr": with_year(searcher.hybrid),
-        "hyb+yr+rank": lambda q, k: searcher.rerank(q, with_year(searcher.hybrid)(q, 30), k),
+        "dense+flt": with_filter(searcher.dense),
+        "hybrid+flt": with_filter(searcher.hybrid),
+        "hyb+flt+rank": lambda q, k: searcher.rerank(q, with_filter(searcher.hybrid)(q, 30), k),
     }
     ranks = {name: {} for name in methods}
 
@@ -66,6 +75,8 @@ def main():
     }
     summary = {}
     for gname, qs in groups.items():
+        if not qs:
+            continue
         print(f"\nHit rate: {gname} ({len(qs)} questions)")
         summary[gname] = {}
         for name in methods:
@@ -79,7 +90,7 @@ def main():
             print(f"{name:<13}" + "   ".join(parts))
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    out = RESULTS_DIR / "retrieval_v3.json"
+    out = RESULTS_DIR / "retrieval_v4.json"
     out.write_text(json.dumps({"summary": summary, "ranks": ranks}, indent=2), encoding="utf-8")
     print("\nsaved", out)
 

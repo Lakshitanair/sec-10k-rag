@@ -9,7 +9,7 @@ TABLE_CLOSE = "[[/TABLE]]"
 PROCESSED_DIR = Path("data/processed")
 INDEX_DIR = PROCESSED_DIR / "index"
 
-COMPANY_NAMES = {"AAPL": "Apple"}
+COMPANY_NAMES = {"AAPL": "Apple", "MSFT": "Microsoft", "GOOGL": "Alphabet"}
 SKIP_ITEMS = {"15"}  # exhibit index: long and low value
 TEXT_MAX_CHARS = 1200
 TABLE_MAX_CHARS = 2000

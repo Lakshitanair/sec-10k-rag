@@ -18,17 +18,19 @@ except Exception:
     pass  # no secrets configured (local run uses .env)
 
 from src import llm  # noqa: E402
-from src.answer import answer_question  # noqa: E402
+from src.answer import COMPANY_NAMES, answer_question  # noqa: E402
 from src.search import Searcher  # noqa: E402
 
-APP_VERSION = "debug-1"
+APP_VERSION = "multi-1"
 MAX_QUESTIONS_PER_SESSION = 15
 DAILY_LIMIT = 150  # across all visitors, protects the free API quota
 EXAMPLES = [
     "What was Apple's cost of sales for Services in fiscal 2025?",
-    "How did Apple's research and development expense change from fiscal 2024 to fiscal 2025?",
+    "What were Microsoft's total revenue and net income in fiscal 2025?",
+    "What was Alphabet's total long-term debt as of December 31, 2025?",
+    "Compare Apple's and Microsoft's research and development expense in fiscal 2025.",
     "What one-time income tax charge did Apple record in fiscal 2024 related to the State Aid Decision?",
-    "What were Apple's total net sales in fiscal 2019?",
+    "What was Microsoft's total revenue in fiscal 2019?",
 ]
 
 st.set_page_config(page_title="10-K Q&A", page_icon="📄")
@@ -70,10 +72,11 @@ if "count" not in st.session_state:
 if "question" not in st.session_state:
     st.session_state.question = ""
 
-st.title("Ask Apple's 10-K filings")
+st.title("Ask Apple, Microsoft and Alphabet's 10-K filings")
 st.caption(
-    "Annual reports for fiscal 2023, 2024 and 2025. Every answer cites the passages "
-    "it used, and the system says NOT_FOUND when the filings do not contain the answer."
+    "Annual reports: Apple fiscal 2023-2025, Microsoft fiscal 2024-2026, Alphabet fiscal 2023-2025. "
+    "Name the company in your question. Every answer cites the passages it used, and the "
+    "system says Not found when the filings do not contain the answer."
 )
 
 st.write("Try an example:")
@@ -115,15 +118,23 @@ if ask and question.strip():
             st.stop()
         elapsed = time.time() - started
 
+        if result.get("needs_company"):
+            st.info(result["answer"])
+            st.stop()
         if result["refused"]:
             st.warning("Not found. The filings in this index do not answer that question.")
         else:
             st.markdown(result["answer"])
-        year = result["year_filter"]
+
+        years = result.get("year_filters", {})
+        filters = ", ".join(
+            f"{COMPANY_NAMES.get(t, t)} " + (f"fiscal {y}" if y else "all years")
+            for t, y in years.items()
+        )
         mem = peak_memory_mb()
         mem_text = f" | peak memory {mem:.0f} MB" if mem else ""
         st.caption(
-            f"Filing filter: {'fiscal ' + str(year) if year else 'none'} | "
+            f"Filing filter: {filters or 'none'} | "
             f"model: {llm.LAST_MODEL} | {elapsed:.0f}s{mem_text}"
         )
 
