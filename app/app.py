@@ -1,3 +1,4 @@
+import html
 import os
 import sys
 import time
@@ -21,19 +22,57 @@ from src import llm  # noqa: E402
 from src.answer import COMPANY_NAMES, answer_question  # noqa: E402
 from src.search import Searcher  # noqa: E402
 
-APP_VERSION = "multi-1"
+APP_VERSION = "multi-2"
 MAX_QUESTIONS_PER_SESSION = 15
 DAILY_LIMIT = 150  # across all visitors, protects the free API quota
-EXAMPLES = [
-    "What was Apple's cost of sales for Services in fiscal 2025?",
-    "What were Microsoft's total revenue and net income in fiscal 2025?",
-    "What was Alphabet's total long-term debt as of December 31, 2025?",
-    "Compare Apple's and Microsoft's research and development expense in fiscal 2025.",
-    "What one-time income tax charge did Apple record in fiscal 2024 related to the State Aid Decision?",
-    "What was Microsoft's total revenue in fiscal 2019?",
+
+COVERAGE = [
+    ("Apple", "FY2023-25"),
+    ("Microsoft", "FY2024-26"),
+    ("Alphabet", "FY2023-25"),
 ]
 
+# (short label on the button, full question that is sent)
+EXAMPLES = [
+    ("Apple: cost of Services", "What was Apple's cost of sales for Services in fiscal 2025?"),
+    ("Microsoft: revenue and net income", "What were Microsoft's total revenue and net income in fiscal 2025?"),
+    ("Alphabet: long-term debt", "What was Alphabet's total long-term debt as of December 31, 2025?"),
+    ("Compare: Apple vs Microsoft R&D", "Compare Apple's and Microsoft's research and development expense in fiscal 2025."),
+    ("Apple: State Aid tax charge", "What one-time income tax charge did Apple record in fiscal 2024 related to the State Aid Decision?"),
+    ("Microsoft: currency impact", "How did foreign exchange rate fluctuations affect Microsoft's reported revenue and expenses from international operations in fiscal year 2024?"),
+]
+
+CSS = """
+<style>
+.block-container { max-width: 820px; padding-top: 4.5rem; padding-bottom: 3rem; }
+.hero .eyebrow { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+  color: #5CC4A3; font-weight: 600; margin-bottom: .5rem; }
+.hero h1 { font-family: Georgia, 'Times New Roman', serif; font-size: 2.7rem; line-height: 1.1;
+  font-weight: 600; margin: 0 0 .7rem 0; padding: 0; color: #F2F5F3; }
+.hero p { font-size: 1.02rem; color: #A3AFA9; max-width: 40rem; margin: 0 0 1rem 0; line-height: 1.55; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .4rem; }
+.chip { border: 1px solid #2C3733; background: #18201D; border-radius: 999px;
+  padding: .25rem .85rem; font-size: .82rem; color: #C9D3CE; }
+.chip b { color: #5CC4A3; margin-right: .35rem; font-weight: 600; }
+.section-label { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+  color: #8C9893; font-weight: 600; margin: 1.7rem 0 .55rem 0; }
+.hint { font-size: .85rem; color: #8C9893; margin: .35rem 0 .8rem 0; }
+div[data-testid="stButton"] button { border-radius: 10px; border: 1px solid #2C3733;
+  background: #18201D; color: #E6ECE8; font-weight: 500; }
+div[data-testid="stButton"] button:hover { border-color: #5CC4A3; color: #5CC4A3; }
+div[data-testid="stButton"] button[kind="primary"] { background: #2A7D68; color: #FFFFFF;
+  border-color: #2A7D68; padding: .5rem 1.8rem; }
+div[data-testid="stButton"] button[kind="primary"]:hover { background: #339680; color: #FFFFFF; border-color: #339680; }
+div[data-testid="stTextInput"] input { border-radius: 10px; padding: .75rem .95rem; font-size: 1rem;
+  border: 1px solid #2C3733; }
+div[data-testid="stExpander"] { border-radius: 10px; background: #18201D; border-color: #2C3733; }
+.meta { font-size: .78rem; color: #8C9893; margin-top: .6rem; }
+.footer { font-size: .76rem; color: #7F8B86; margin-top: 2.2rem; line-height: 1.5; }
+</style>
+"""
+
 st.set_page_config(page_title="10-K Q&A", page_icon="📄")
+st.markdown(CSS, unsafe_allow_html=True)
 
 
 @st.cache_resource(show_spinner=False)
@@ -72,18 +111,53 @@ if "count" not in st.session_state:
 if "question" not in st.session_state:
     st.session_state.question = ""
 
-st.title("Ask Apple, Microsoft and Alphabet's 10-K filings")
-st.caption(
-    "Annual reports: Apple fiscal 2023-2025, Microsoft fiscal 2024-2026, Alphabet fiscal 2023-2025. "
-    "Name the company in your question. Every answer cites the passages it used, and the "
-    "system says Not found when the filings do not contain the answer."
+# ---- Header ---------------------------------------------------------------
+chips = "".join(
+    f'<span class="chip"><b>{html.escape(name)}</b>{html.escape(years)}</span>'
+    for name, years in COVERAGE
+)
+st.markdown(
+    f"""
+<div class="hero">
+  <div class="eyebrow">SEC Form 10-K &middot; Cited Q&amp;A</div>
+  <h1>Ask the annual reports</h1>
+  <p>Plain-English questions about the latest annual filings of Apple, Microsoft and
+  Alphabet. Every answer points to the passages it came from, and the system says so
+  when the filings don't contain the answer.</p>
+  <div class="chips">{chips}</div>
+</div>
+""",
+    unsafe_allow_html=True,
 )
 
-st.write("Try an example:")
-for i, example in enumerate(EXAMPLES):
-    st.button(example, key=f"ex{i}", on_click=use_example, args=(example,))
+# ---- Examples -------------------------------------------------------------
+st.markdown('<div class="section-label">Try an example</div>', unsafe_allow_html=True)
+cols = st.columns(2)
+for i, (label, full_question) in enumerate(EXAMPLES):
+    with cols[i % 2]:
+        st.button(
+            label,
+            key=f"ex{i}",
+            on_click=use_example,
+            args=(full_question,),
+            use_container_width=True,
+            help=full_question,
+        )
 
-question = st.text_input("Your question", key="question")
+
+
+# ---- Question -------------------------------------------------------------
+st.markdown('<div class="section-label">Your question</div>', unsafe_allow_html=True)
+question = st.text_input(
+    "Your question",
+    key="question",
+    placeholder="e.g. What was Alphabet's total revenue in 2024?",
+    label_visibility="collapsed",
+)
+st.markdown(
+    '<div class="hint">Name the company in your question. With no year, the latest filing is used.</div>',
+    unsafe_allow_html=True,
+)
 ask = st.button("Ask", type="primary")
 
 # Results area sits right under the Ask button so it is visible without scrolling.
@@ -121,34 +195,41 @@ if ask and question.strip():
         if result.get("needs_company"):
             st.info(result["answer"])
             st.stop()
-        if result["refused"]:
-            st.warning("Not found. The filings in this index do not answer that question.")
-        else:
-            st.markdown(result["answer"])
 
-        years = result.get("year_filters", {})
-        filters = ", ".join(
-            f"{COMPANY_NAMES.get(t, t)} " + (f"fiscal {y}" if y else "all years")
-            for t, y in years.items()
-        )
-        mem = peak_memory_mb()
-        mem_text = f" | peak memory {mem:.0f} MB" if mem else ""
-        st.caption(
-            f"Filing filter: {filters or 'none'} | "
-            f"model: {llm.LAST_MODEL} | {elapsed:.0f}s{mem_text}"
-        )
+        with st.container(border=True):
+            if result["refused"]:
+                st.markdown("**Not found**")
+                st.write("The filings in this index do not answer that question.")
+            else:
+                # "$" would otherwise be read as the start of a math formula
+                st.markdown(result["answer"].replace("$", r"\$"))
 
-        st.subheader("Sources")
+            years = result.get("year_filters", {})
+            filters = ", ".join(
+                f"{COMPANY_NAMES.get(t, t)} " + (f"fiscal {y}" if y else "all years")
+                for t, y in years.items()
+            )
+            mem = peak_memory_mb()
+            mem_text = f" &middot; peak memory {mem:.0f} MB" if mem else ""
+            st.markdown(
+                f'<div class="meta">Searched: {html.escape(filters or "none")} &middot; '
+                f"model: {html.escape(str(llm.LAST_MODEL))} &middot; {elapsed:.0f}s{mem_text}</div>",
+                unsafe_allow_html=True,
+            )
+
+        st.markdown('<div class="section-label">Sources</div>', unsafe_allow_html=True)
         by_id = {c["id"]: c for c in searcher.chunks}
         for n, cid in enumerate(result["retrieved"], start=1):
             chunk = by_id[cid]
             cited = cid in result["cited"]
-            label = f"[{n}] {chunk['header']}" + ("  (cited)" if cited else "")
+            label = f"[{n}] {chunk['header']}" + ("  ·  cited" if cited else "")
             with st.expander(label, expanded=cited):
                 st.text(chunk["text"])
 
-st.caption(
-    "Your question is sent to Google's Gemini API (free tier, which Google may use "
-    "to improve its products). Please do not enter personal information."
+st.markdown(
+    '<div class="footer">Your question is sent to Google\'s Gemini API (free tier, which Google '
+    "may use to improve its products). Please do not enter personal information.<br>"
+    f"Built on public SEC filings &middot; build {APP_VERSION}</div>",
+    unsafe_allow_html=True,
 )
-st.caption(f"build {APP_VERSION}")
+
